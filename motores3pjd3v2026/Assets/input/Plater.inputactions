@@ -7,9 +7,18 @@
             "id": "7b9be22e-2257-42fc-84df-d8d90b1431ee",
             "actions": [
                 {
-                    "name": "jump",
+                    "name": "jump 1",
                     "type": "Button",
                     "id": "af295dc8-d7e1-494c-acde-259957726b04",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "jump 2",
+                    "type": "Button",
+                    "id": "dfffaff8-1b26-44e2-a296-1776049086d6",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -37,23 +46,12 @@
             "bindings": [
                 {
                     "name": "",
-                    "id": "cf2c52eb-d0ae-44a9-9a8a-3921b53040f5",
+                    "id": "30fe1e91-81fb-4ad3-8f87-3891656b5b28",
                     "path": "<Keyboard>/space",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "jump",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "30fe1e91-81fb-4ad3-8f87-3891656b5b28",
-                    "path": "<Keyboard>/enter",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "jump",
+                    "action": "jump 1",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -186,6 +184,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "jogador 2",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e2d3ab09-447e-406d-ae9c-bb6138b276f5",
+                    "path": "<Keyboard>/enter",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "jump 2",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
