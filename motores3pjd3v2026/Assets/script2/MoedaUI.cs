@@ -3,7 +3,11 @@ using UnityEngine;
 
 public class CoinUI : MonoBehaviour
 {
-    public TextMeshProUGUI coinText;
+    [Header("Configuração")]
+    [SerializeField] private int playerNumber = 1;
+
+    [Header("UI")]
+    [SerializeField] private TextMeshProUGUI coinText;
 
     private void OnEnable()
     {
@@ -15,9 +19,21 @@ public class CoinUI : MonoBehaviour
         PlayerObserverManager.OnCoinsChanged -= UpdateCoins;
     }
 
-    private void UpdateCoins(int amount)
+    private void Start()
     {
-        Debug.Log("UI recebeu: " + amount);
+        coinText.text = "Moedas: 0";
+    }
+
+    private void UpdateCoins(int collectedPlayer, int amount)
+    {
+        // Ignora as moedas do outro jogador
+        if (collectedPlayer != playerNumber)
+            return;
+
+        Debug.Log(
+            "UI Player " + playerNumber +
+            " recebeu: " + amount
+        );
 
         coinText.text = "Moedas: " + amount;
     }

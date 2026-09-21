@@ -27,64 +27,87 @@ namespace StarterAssets
 
 #if ENABLE_INPUT_SYSTEM
 
-        // Movimento genérico do Starter Assets
-  //      public void OnMove(InputValue value)
-       // {
-      //      MoveInput(value.Get<Vector2>());
-      //  }
+        // ==========================================
+        // PLAYER 1 - WASD
+        // ==========================================
 
-        // Movimento do Player 1 - WASD
         public void OnJogador1(InputValue value)
         {
             if (playerNumber != 1)
                 return;
 
-            MoveInput(value.Get<Vector2>());
+            Vector2 input = value.Get<Vector2>();
+
+            Debug.Log("Player 1 recebeu WASD: " + input);
+
+            MoveInput(input);
         }
 
-        // Movimento do Player 2 - Setas
+
+        // ==========================================
+        // PLAYER 2 - SETAS
+        // ==========================================
+
         public void OnJogador2(InputValue value)
         {
             if (playerNumber != 2)
                 return;
 
-            MoveInput(value.Get<Vector2>());
+            Vector2 input = value.Get<Vector2>();
+
+            Debug.Log("Player 2 recebeu SETAS: " + input);
+
+            MoveInput(input);
         }
 
-        // Câmera
+
+        // ==========================================
+        // CÂMERA
+        // ==========================================
+
         public void OnLook(InputValue value)
         {
-            if (cursorInputForLook)
-            {
-                LookInput(value.Get<Vector2>());
-            }
+            if (!cursorInputForLook)
+                return;
+
+            LookInput(value.Get<Vector2>());
         }
 
-        // Pulo genérico
-        public void OnJump(InputValue value)
-        {
-            JumpInput(value.isPressed);
-        }
 
-        // Pulo do Player 1 - Space
+        // ==========================================
+        // PULO PLAYER 1 - ESPAÇO
+        // ==========================================
+
         public void OnJump1(InputValue value)
         {
             if (playerNumber != 1)
                 return;
 
+            Debug.Log("Player 1 pulou");
+
             JumpInput(value.isPressed);
         }
 
-        // Pulo do Player 2 - Enter
+
+        // ==========================================
+        // PULO PLAYER 2 - ENTER
+        // ==========================================
+
         public void OnJump2(InputValue value)
         {
             if (playerNumber != 2)
                 return;
 
+            Debug.Log("Player 2 pulou");
+
             JumpInput(value.isPressed);
         }
 
-        // Sprint
+
+        // ==========================================
+        // SPRINT
+        // ==========================================
+
         public void OnSprint(InputValue value)
         {
             SprintInput(value.isPressed);
@@ -92,36 +115,54 @@ namespace StarterAssets
 
 #endif
 
+        // ==========================================
+        // UNITY
+        // ==========================================
+
         private void Awake()
         {
             SetCursorState(cursorLocked);
             Cursor.visible = false;
         }
 
+
+        // ==========================================
+        // INPUT FUNCTIONS
+        // ==========================================
+
         public void MoveInput(Vector2 newMoveDirection)
         {
             move = newMoveDirection;
         }
+
 
         public void LookInput(Vector2 newLookDirection)
         {
             look = newLookDirection;
         }
 
+
         public void JumpInput(bool newJumpState)
         {
             jump = newJumpState;
         }
+
 
         public void SprintInput(bool newSprintState)
         {
             sprint = newSprintState;
         }
 
+
+        // ==========================================
+        // CURSOR
+        // ==========================================
+
         private void OnApplicationFocus(bool hasFocus)
         {
             SetCursorState(cursorLocked);
         }
+
 
         private void SetCursorState(bool newState)
         {

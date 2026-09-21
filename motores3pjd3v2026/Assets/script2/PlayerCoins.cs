@@ -2,11 +2,15 @@ using UnityEngine;
 
 public class PlayerCoins : MonoBehaviour
 {
+    [Header("Configuração do jogador")]
+    [SerializeField] private int playerNumber = 1;
+    public int PlayerNumber => playerNumber;
     private int coins = 0;
+
+    public int Coins => coins;
 
     private void OnEnable()
     {
-        Debug.Log("PlayerCoins inscrito");
         PlayerObserverManager.OnCoinCollected += AddCoin;
     }
 
@@ -15,12 +19,20 @@ public class PlayerCoins : MonoBehaviour
         PlayerObserverManager.OnCoinCollected -= AddCoin;
     }
 
-    private void AddCoin()
+    private void AddCoin(int collectedPlayer)
     {
-        Debug.Log("AddCoin foi chamado");
+        // Se não foi este jogador que pegou a moeda, ignora
+        if (collectedPlayer != playerNumber)
+            return;
 
         coins++;
 
-        PlayerObserverManager.NotifyCoinsChanged(coins);
+        Debug.Log("Player " + playerNumber +
+                  " - Moedas: " + coins);
+
+        PlayerObserverManager.NotifyCoinsChanged(
+            playerNumber,
+            coins
+        );
     }
 }
